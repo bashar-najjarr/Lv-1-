@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core Theme Colors */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 215 28% 17%;
+  --card-foreground: 210 40% 98%;
+  --popover: 215 28% 17%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 213 94% 68%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 25% 27%;
+  --secondary-foreground: 203 23% 83%;
+  --muted: 215 28% 17%;
+  --muted-foreground: 203 23% 83%;
+  --accent: 199 89% 48%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 20% 25%;
+  --input: 215 20% 25%;
+  --ring: 213 94% 68%;
+  --radius: 0.75rem;
+
+  /* Attribute Colors (Bold & Vivid) */
+  --strength: 0 84% 60%;
+  --strength-light: 0 84% 67%;
+  --intelligence: 239 84% 67%;
+  --intelligence-light: 239 84% 75%;
+  --income: 43 96% 56%;
+  --income-light: 43 96% 64%;
+  --content: 199 89% 48%;
+  --content-light: 199 89% 64%;
+  --discipline: 158 64% 52%;
+  --discipline-light: 158 64% 59%;
+
+  /* RPG Elements */
+  --rank-background: 215 28% 17%;
+  --rank-border: 213 94% 68%;
+  --rank-text: 210 40% 98%;
+  --success: 158 64% 52%;
+  --warning: 43 96% 56%;
+  --danger: 0 84% 60%;
+  --gold: 43 96% 56%;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(213 94% 68%), hsl(199 89% 48%));
+  --gradient-strength: linear-gradient(135deg, hsl(var(--strength)), hsl(var(--strength-light)));
+  --gradient-intelligence: linear-gradient(135deg, hsl(var(--intelligence)), hsl(var(--intelligence-light)));
+  --gradient-income: linear-gradient(135deg, hsl(var(--income)), hsl(var(--income-light)));
+  --gradient-content: linear-gradient(135deg, hsl(var(--content)), hsl(var(--content-light)));
+  --gradient-discipline: linear-gradient(135deg, hsl(var(--discipline)), hsl(var(--discipline-light)));
+
+  /* Shadows & Effects */
+  --shadow-elegant: 0 4px 14px rgba(59, 130, 246, 0.25);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.4);
+  --shadow-monarch: 0 8px 30px rgba(59, 130, 246, 0.2);
+  --shadow-rank: 0 0 25px rgba(59, 130, 246, 0.5);
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* Key Animations */
+@keyframes rank-shimmer {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(360deg); }
+}
+
+@keyframes particle-float {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(360deg); }
+}
+
+@keyframes particle-burst {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+/* CSS Classes for Effects */
+.shadow-card {
+  box-shadow: var(--shadow-elegant);
+  transition: var(--transition-smooth);
+}
+
+.shadow-card:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.shadow-monarch-card {
+  box-shadow: var(--shadow-monarch);
+  transition: var(--transition-smooth);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.shadow-monarch-card:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-3px);
+}
+
+/* Rank Badge Styling */
+.rank-badge {
+  @apply inline-flex items-center justify-center w-14 h-14 text-lg font-bold rounded-full;
+  background: linear-gradient(135deg, hsl(var(--rank-background)), hsl(var(--card)));
+  border: 3px solid hsl(var(--rank-border));
+  color: hsl(var(--rank-text));
+  box-shadow: var(--shadow-rank);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.rank-badge:hover {
+  box-shadow: 0 0 30px hsl(var(--rank-border) / 0.8);
+  transform: scale(1.1);
+}
+
+.rank-badge::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, hsl(var(--rank-border) / 0.1), transparent);
+  animation: rank-shimmer 3s linear infinite;
+  pointer-events: none;
+}
+
+/* Attribute Glow Effects */
+.glow-strength { box-shadow: 0 0 20px hsl(var(--strength) / 0.3); }
+.glow-intelligence { box-shadow: 0 0 20px hsl(var(--intelligence) / 0.3); }
+.glow-income { box-shadow: 0 0 20px hsl(var(--income) / 0.3); }
+.glow-content { box-shadow: 0 0 20px hsl(var(--content) / 0.3); }
+.glow-discipline { box-shadow: 0 0 20px hsl(var(--discipline) / 0.3); }
+
+/* Progress Bars */
+.progress-bar-strength {
+  background: var(--gradient-strength);
+  box-shadow: 0 2px 8px hsl(var(--strength) / 0.3);
+}
+
+.progress-bar-intelligence {
+  background: var(--gradient-intelligence);
+  box-shadow: 0 2px 8px hsl(var(--intelligence) / 0.3);
+}
+
+.progress-bar-income {
+  background: var(--gradient-income);
+  box-shadow: 0 2px 8px hsl(var(--income) / 0.3);
+}
+
+.progress-bar-content {
+  background: var(--gradient-content);
+  box-shadow: 0 2px 8px hsl(var(--content) / 0.3);
+}
+
+.progress-bar-discipline {
+  background: var(--gradient-discipline);
+  box-shadow: 0 2px 8px hsl(var(--discipline) / 0.3);
+}
+
+/* Button Styles */
+.btn-shadow-monarch {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  transition: var(--transition-smooth);
+}
+
+.btn-shadow-monarch:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* Utility Classes */
+.text-gold { color: hsl(var(--gold)); }
+.text-success { color: hsl(var(--success)); }
+.text-warning { color: hsl(var(--warning)); }
+.text-danger { color: hsl(var(--danger)); }
+.gradient-mana { background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))); }
+.glow-rank { box-shadow: 0 0 25px hsl(var(--rank-border) / 0.6); }
+.particle-burst { animation: particle-burst 0.5s ease-out; }
+
+/* Background utility aliases */
+.bg-background { background-color: hsl(var(--background)); }
+.bg-card { background-color: hsl(var(--card)); }
+.bg-muted { background-color: hsl(var(--muted)); }
+.bg-secondary { background-color: hsl(var(--secondary)); }
+
+/* Text utility aliases */
+.text-foreground { color: hsl(var(--foreground)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+
+/* Border utility */
+.border-border { border-color: hsl(var(--border)); }
